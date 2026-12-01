@@ -16,13 +16,15 @@ Closures1PhaseFalcon::validParams()
 }
 
 Closures1PhaseFalcon::Closures1PhaseFalcon(const InputParameters & params)
-  : Closures1PhaseBase(params)
+  : FalconClosures1PhaseBase(params)
 {
 }
 
 void
-Closures1PhaseFalcon::checkFlowChannel(const FlowChannelBase & flow_channel) const
+Closures1PhaseFalcon::checkFlowChannel(const ClosuresFlowChannel & flow_channel_in) const
 {
+  const FlowChannelBase & flow_channel = FalconClosuresCompat::getFlowChannel(flow_channel_in);
+
   if (MooseUtils::absoluteFuzzyEqual(flow_channel.getGravityMagnitude(), 0.0))
     logComponentError(flow_channel.cname(), "Falcon closures assume non-zero gravity.");
 
@@ -36,14 +38,15 @@ Closures1PhaseFalcon::checkFlowChannel(const FlowChannelBase & flow_channel) con
 }
 
 void
-Closures1PhaseFalcon::checkHeatTransfer(const HeatTransferBase & /*heat_transfer*/,
-                                         const FlowChannelBase & /*flow_channel*/) const
+Closures1PhaseFalcon::checkHeatTransfer(const ClosuresHeatTransfer & /*heat_transfer*/,
+                                        const ClosuresFlowChannel & /*flow_channel*/) const
 {
 }
 
 void
-Closures1PhaseFalcon::addMooseObjectsFlowChannel(const FlowChannelBase & flow_channel)
+Closures1PhaseFalcon::addMooseObjectsFlowChannel(const ClosuresFlowChannel & flow_channel_in)
 {
+  const FlowChannelBase & flow_channel = FalconClosuresCompat::getFlowChannel(flow_channel_in);
   const FlowChannel1Phase & flow_channel_1phase =
       dynamic_cast<const FlowChannel1Phase &>(flow_channel);
 
@@ -64,9 +67,11 @@ Closures1PhaseFalcon::addMooseObjectsFlowChannel(const FlowChannelBase & flow_ch
 }
 
 void
-Closures1PhaseFalcon::addMooseObjectsHeatTransfer(const HeatTransferBase & heat_transfer,
-                                                   const FlowChannelBase & flow_channel)
+Closures1PhaseFalcon::addMooseObjectsHeatTransfer(const ClosuresHeatTransfer & heat_transfer_in,
+                                                  const ClosuresFlowChannel & flow_channel_in)
 {
+  const HeatTransferBase & heat_transfer = FalconClosuresCompat::getHeatTransfer(heat_transfer_in);
+  const FlowChannelBase & flow_channel = FalconClosuresCompat::getFlowChannel(flow_channel_in);
   const HeatTransfer1PhaseBase & heat_transfer_1phase =
       dynamic_cast<const HeatTransfer1PhaseBase &>(heat_transfer);
 
