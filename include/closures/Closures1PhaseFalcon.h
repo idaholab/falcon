@@ -1,19 +1,23 @@
 #pragma once
 
-#include "Closures1PhaseBase.h"
+#include "ClosuresCompat.h"
+
+class FlowChannel1Phase;
 
 /**
  * Single-phase closures for tube geometry based on TRACE v5
  */
-class Closures1PhaseFalcon : public Closures1PhaseBase
+class Closures1PhaseFalcon : public FalconClosures1PhaseBase
 {
 public:
   Closures1PhaseFalcon(const InputParameters & params);
 
-  virtual void checkFlowChannel(const FlowChannelBase & flow_channel) const override;
-  virtual void checkHeatTransfer(const HeatTransferBase & heat_transfer, const FlowChannelBase & flow_channel) const override;
-  virtual void addMooseObjectsFlowChannel(const FlowChannelBase & flow_channel) override;
-  virtual void addMooseObjectsHeatTransfer(const HeatTransferBase & heat_transfer, const FlowChannelBase & flow_channel) override;
+  virtual void checkFlowChannel(const ClosuresFlowChannel & flow_channel) const override;
+  virtual void checkHeatTransfer(const ClosuresHeatTransfer & heat_transfer,
+                                 const ClosuresFlowChannel & flow_channel) const override;
+  virtual void addMooseObjectsFlowChannel(const ClosuresFlowChannel & flow_channel) override;
+  virtual void addMooseObjectsHeatTransfer(const ClosuresHeatTransfer & heat_transfer,
+                                           const ClosuresFlowChannel & flow_channel) override;
 
 protected:
   /**
