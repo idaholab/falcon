@@ -1,6 +1,6 @@
 [Tests]
   design = 'PorousFlowWaterVaporConsistent.md'
-  issues = '#XXXX'
+  issues = '#196'
 
   [boiling_curve]
     requirement = 'The system shall compute water and steam properties across the boiling curve that are continuous and keep the single-phase temperature on the correct side of the saturation temperature'
