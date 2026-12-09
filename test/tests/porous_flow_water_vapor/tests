@@ -1,0 +1,62 @@
+[Tests]
+  design = 'PorousFlowWaterVaporConsistent.md'
+  issues = '#XXXX'
+
+  [boiling_curve]
+    requirement = 'The system shall compute water and steam properties across the boiling curve that are continuous and keep the single-phase temperature on the correct side of the saturation temperature'
+    [liquid_side]
+      type = CSVDiff
+      input = 'boiling_curve.i'
+      cli_args = 'Outputs/file_base=boiling_curve_liquid_side'
+      csvdiff = 'boiling_curve_liquid_side_line_0001.csv'
+      detail = 'for liquid just below the saturated-liquid enthalpy,'
+    []
+    [vapor_side]
+      type = CSVDiff
+      input = 'boiling_curve.i'
+      # crosses hv = 2.72540e6 J/kg at 10 MPa
+      cli_args = 'Variables/pliquid/initial_condition=10e6
+                  Functions/h_line/symbol_values="2.7253e6 2.7258e6"
+                  Outputs/file_base=boiling_curve_vapor_side'
+      csvdiff = 'boiling_curve_vapor_side_line_0001.csv'
+      detail = 'for steam just above the saturated-vapor enthalpy, and'
+    []
+    [all_states]
+      type = CSVDiff
+      input = 'boiling_curve.i'
+      cli_args = 'Functions/h_line/symbol_values="1.0e6 3.0e6"
+                  Outputs/file_base=boiling_curve_all_states'
+      csvdiff = 'boiling_curve_all_states_line_0001.csv'
+      detail = 'from compressed liquid through the two-phase region to superheated steam.'
+    []
+  []
+
+  [pressure_column_1d]
+    type = CSVDiff
+    input = 'pressure_column_1d.i'
+    csvdiff = 'pressure_column_1d_out.csv'
+    requirement = 'The system shall simulate the flashing of hot liquid water to steam in a 300 m vertical column depressurized from the top, using a pressure-enthalpy water-vapor fluid state.'
+  []
+
+  [stock_equivalence]
+    requirement = 'The system shall reproduce the water and steam properties of the standard porous flow water-vapor fluid state next to the boiling curve'
+    [stock]
+      type = CSVDiff
+      input = 'boiling_curve.i'
+      cli_args = 'UserObjects/water_vapor/type=PorousFlowWaterVapor
+                  Outputs/file_base=boiling_curve_stock'
+      csvdiff = 'boiling_curve_stock_line_0001.csv'
+      detail = 'when the standard fluid state is used, and'
+    []
+    [corrections_off]
+      type = CSVDiff
+      input = 'boiling_curve.i'
+      cli_args = 'UserObjects/water_vapor/consistent_temperature=false
+                  UserObjects/water_vapor/saturated_absent_phase=false
+                  Outputs/file_base=boiling_curve_stock'
+      csvdiff = 'boiling_curve_stock_line_0001.csv'
+      prereq = 'stock_equivalence/stock'
+      detail = 'when the consistent temperature and saturated absent-phase properties are switched off.'
+    []
+  []
+[]
