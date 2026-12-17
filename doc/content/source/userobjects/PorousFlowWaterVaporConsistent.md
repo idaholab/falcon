@@ -66,8 +66,8 @@ curve, and is used to test that the phase properties are continuous at $h_l$ and
 !listing test/tests/porous_flow_water_vapor/boiling_curve.i block=UserObjects
 
 An example in which a 300 m column of hot liquid water flashes to steam as its top is
-depressurized from 3 MPa to 0.5 MPa is
-[test/tests/porous_flow_water_vapor/pressure_column_1d.i](test/tests/porous_flow_water_vapor/pressure_column_1d.i).
+depressurized from 3 MPa to 0.5 MPa, with mass and energy balance and mesh refinement checks, is
+[Depressurization of a hot liquid-water column](examples/pressure_column.md).
 
 !syntax parameters /UserObjects/PorousFlowWaterVaporConsistent
 

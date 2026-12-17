@@ -6,7 +6,7 @@ pressure-enthalpy formulation of MOOSE's
 [porous flow module](https://mooseframework.inl.gov/modules/porous_flow/index.html), with liquid
 pressure and total H$_2$O specific enthalpy as the primary variables, and the
 [PorousFlowWaterVaporConsistent.md] fluid state, so that nodes cross the boiling curve
-between the liquid, two-phase and steam states during the run.
+between the liquid and two-phase states during the run.
 
 ## Problem Description
 
