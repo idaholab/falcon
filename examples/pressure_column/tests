@@ -1,6 +1,6 @@
 [Tests]
   design = 'PorousFlowWaterVaporConsistent.md'
-  issues = '#196'
+  issues = '#197'
   [pressure_column]
     type = RunApp
     input = 'pressure_column.i'
