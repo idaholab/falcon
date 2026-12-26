@@ -1,0 +1,10 @@
+[Tests]
+  design = 'PorousFlowWaterVaporConsistent.md'
+  issues = '#197'
+  [pressure_column]
+    type = RunApp
+    input = 'pressure_column.i'
+    cli_args = 'Executioner/num_steps=5'
+    requirement = 'The system shall run the example of a column of hot liquid water that flashes to steam as its top is depressurized.'
+  []
+[]
